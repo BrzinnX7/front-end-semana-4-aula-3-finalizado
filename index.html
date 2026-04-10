@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consulta de Usuários</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 1200px; margin: 0 auto; padding: 20px; background-color: #f5f5f5; }
+        h1 { color: #333; text-align: center; }
+        #user-list { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 15px; margin-bottom: 30px; }
+        #user-list li { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); cursor: pointer; transition: transform 0.2s, box-shadow 0.2s; }
+        #user-list li:hover { transform: translateY(-2px); box-shadow: 0 4px 10px rgba(0,0,0,0.15); }
+        #user-details { background: white; padding: 30px; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); max-width: 600px; margin: 0 auto; }
+        .pagination { display: flex; justify-content: center; gap: 10px; margin: 20px 0; }
+        .pagination button { padding: 10px 15px; border: 1px solid #ddd; background: white; cursor: pointer; border-radius: 5px; transition: background 0.2s; }
+        .pagination button:hover:not(:disabled) { background: #007bff; color: white; }
+        .pagination button:disabled { opacity: 0.5; cursor: not-allowed; }
+        .pagination button.active { background: #007bff; color: white; border-color: #007bff; }
+        .loading { text-align: center; padding: 20px; color: #666; }
+        .error { background: #f8d7da; color: #721c24; padding: 15px; border-radius: 5px; margin: 20px 0; }
+    </style>
+</head>
+<body>
+    <h1>👥 Consulta de Usuários</h1>
+    <div id="loading" class="loading" style="display: none;">Carregando usuários...</div>
+    <div id="error" class="error" style="display: none;"></div>
+    <ul id="user-list"></ul>
+    <div class="pagination" id="pagination" style="display: none;">
+        <button id="prev-btn" disabled>Anterior</button>
+        <span id="page-info"></span>
+        <button id="next-btn" disabled>Próximo</button>
+    </div>
+    <div id="user-details"></div>
+    <script src="script.js"></script>
+</body>
+</html>
